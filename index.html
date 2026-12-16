@@ -56,8 +56,8 @@ a.b{display:inline-flex;align-items:center;text-decoration:none;color:inherit}.b
 .book{width:100%;max-height:78vh;display:block;direction:ltr;overflow:visible}
 .book text{font-family:'Readex',Tahoma,sans-serif;fill:#08282c}
 .turn{transform-box:view-box;transform-origin:350px 0}
-.leaf{animation:leaf 5.6s cubic-bezier(.5,0,.3,1) infinite}@keyframes leaf{0%,12%{transform:scaleX(1)}50%,62%{transform:scaleX(-1)}100%{transform:scaleX(-1)}}
-.leaf .a{animation:sa 5.6s linear infinite}.leaf .z{animation:sz 5.6s linear infinite}@keyframes sa{0%,31%{opacity:1}31.1%,100%{opacity:0}}@keyframes sz{0%,31%{opacity:0}31.1%,100%{opacity:1}}
+.la{animation:la 5.6s infinite}@keyframes la{0%,12%{transform:scaleX(1);animation-timing-function:cubic-bezier(.5,0,1,.6)}31%,100%{transform:scaleX(0)}}
+.lb{transform:scaleX(0);animation:lb 5.6s infinite}@keyframes lb{0%,31%{transform:scaleX(0);animation-timing-function:cubic-bezier(0,.4,.3,1)}50%,100%{transform:scaleX(1)}}
 .bk{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px)}}
 /* page turn */
 [data-motion=on] .fwd>*{animation:pf .65s cubic-bezier(.2,.75,.25,1)}[data-motion=on] .bwd>*{animation:pb .5s cubic-bezier(.2,.75,.25,1)}
@@ -142,7 +142,7 @@ const page=(x,d,rows,ar)=>`<path d="${d}" fill="#fff"/>`+rows.map(([a,b],i)=>`<t
 const R=[[350,'book','كتاب'],[0,'sun','شمس'],[0,'water','ماء'],[0,'star','نجمة'],[0,'friend','صديق'],[0,'freedom','حرية']];
 const book=()=>`<svg class="book" viewBox="0 0 700 460" role="img" aria-label="${L('قاموس مفتوح بتتقلب صفحاته بين الإنجليزي والعربي','An open dictionary turning between English and Arabic')}"><ellipse cx="350" cy="432" rx="310" ry="18" fill="#06484a"/><g class="bk"><path d="M18 58q332-34 332 12q0-46 332-12v352q-332-34-332 12q0-46-332-12z" fill="#08282c"/><path d="M34 46q316-26 316 22v332q-30-44-316-20z" fill="#d5ebe7"/><path d="M666 46q-316-26-316 22v332q30-44 316-20z" fill="#d5ebe7"/>
 ${page(64,'M42 40q300-26 308 22v334q-34-44-308-20z',R.map((r,i)=>[r[1],i%2?'#ffdf57':'#ff8163']),0)}${page(386,'M658 40q-300-26-308 22v334q34-44 308-20z',R.map((r,i)=>[r[2],i%2?'#ffdf57':'#ff8163']),1)}
-<g class="turn leaf"><path d="M658 40q-300-26-308 22v334q34-44 308-20z" fill="#eef8f6" stroke="#a9cfca"/><g class="a">${['قمر','بحر','قلب','وقت','شجرة','سلام'].map((w,i)=>`<text x="636" y="${112+i*47}" font-size="27" font-weight="700" text-anchor="end">${w}</text>`).join('')}</g><g class="z" transform="translate(700 0) scale(-1 1)">${['moon','sea','heart','time','tree','peace'].map((w,i)=>`<text x="64" y="${112+i*47}" font-size="27" font-weight="700">${w}</text>`).join('')}</g></g>
+<g class="turn la"><path d="M658 40q-300-26-308 22v334q34-44 308-20z" fill="#eef8f6" stroke="#a9cfca"/>${['قمر','بحر','قلب','وقت','شجرة','سلام'].map((w,i)=>`<text x="636" y="${112+i*47}" font-size="27" font-weight="700" text-anchor="end">${w}</text>`).join('')}</g><g class="turn lb"><path d="M42 40q300-26 308 22v334q-34-44-308-20z" fill="#eef8f6" stroke="#a9cfca"/>${['moon','sea','heart','time','tree','peace'].map((w,i)=>`<text x="64" y="${112+i*47}" font-size="27" font-weight="700">${w}</text>`).join('')}</g>
 <path d="M350 62v334" stroke="#8fbab5" stroke-width="3"/></g></svg>`;
 /* slide data */
 const FREE='freedom',fileIdx=PAIRS.findIndex(p=>p[0]===FREE),sorted=BASE.s.map(x=>x[0]);
